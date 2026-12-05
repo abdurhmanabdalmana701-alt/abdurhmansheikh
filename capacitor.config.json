@@ -1,0 +1,10 @@
+{
+  "appId": "com.trailers.management",
+  "appName": "إدارة المقطورات",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

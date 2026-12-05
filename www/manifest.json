@@ -1,0 +1,20 @@
+{
+  "id": "/trailer-management-app",
+  "name": "نظام إدارة المقطورات",
+  "short_name": "إدارة المقطورات",
+  "description": "نظام متكامل لإدارة ومتابعة المقطورات، تنظيم البيانات، وإصدار التقارير الدورية بكل سهولة ودقة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

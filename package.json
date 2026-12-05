@@ -1,0 +1,65 @@
+{
+  "name": "trailers-management",
+  "version": "1.0.0",
+  "description": "نظام إدارة المقطورات والحمولات والمدفوعات - يعمل دون إنترنت (ويب / ويندوز / أندرويد)",
+  "author": "Trailers Management",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "prepare-web": "node scripts/prepare-web.js",
+    "start": "npm run prepare-web && electron .",
+    "build:exe": "npm run prepare-web && electron-builder --win nsis portable --x64",
+    "android:init": "npm run prepare-web && npx cap add android && node scripts/patch-android.js && npx @capacitor/assets generate --android --iconBackgroundColor \"#0f172a\" --splashBackgroundColor \"#0f172a\" && npx cap sync android",
+    "android:sync": "npm run prepare-web && npx cap sync android",
+    "build:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "build:apk:win": "npm run android:sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/filesystem": "^7.1.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.0",
+    "@fontsource/tajawal": "^5.0.0",
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.trailers.management",
+    "productName": "Trailers Management",
+    "copyright": "Trailers Management",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "www/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "إدارة المقطورات",
+      "artifactName": "Trailers-Management-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Trailers-Management-Portable-${version}.${ext}"
+    }
+  }
+}
